@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Проекты</title>
+<script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=ng0ZzPLHHKPwEL1JGZiLFnRspTHFTvLEPpkPBg00yVmZwWZzpJ7yaVeZM1RAWy7KFarTf8sns-kzTZo3AKINlKTrQpiIfgQU6r5YIIzIlsyWA6SBS6xMuErMoyPtdyKzJceXzOqZr0PJ7VJtkIxwf5pKsE3ChG0pLH6pGF9Xpr8dVucOr35Ws-13q-wwersCkXK09KQndDr9K_ryxJIlyWcF8MfuVqfRjVJcXDkrbB8" charset="UTF-8"></script><style>
+:root{--bg:#f3f4f6;--card:#fff;--ink:#1b222c;--mute:#646d79;--line:#dde0e5;--act:#23354d;--on:#fff;--late:#9b2c2c;--ok:#3d6b52}
+@media(prefers-color-scheme:dark){:root{--bg:#101318;--card:#191d24;--ink:#e3e6ea;--mute:#939ba6;--line:#2c323b;--act:#9db1cc;--on:#101318;--late:#e08585;--ok:#8fbfa3;color-scheme:dark}}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.4 -apple-system,Roboto,sans-serif;display:flex;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+button,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;min-height:40px;padding:6px 12px}
+input{font-size:16px}.main{background:var(--act);color:var(--on);border-color:var(--act)}
+aside{width:320px;background:var(--card);border-right:1px solid var(--line);overflow:auto}
+section{flex:1;display:flex;flex-direction:column;min-width:0}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--line)}
+.grow{flex:1;min-width:0}small{display:block;color:var(--mute);font-size:12px}.late{color:var(--late)}
+.person{border-bottom:1px solid var(--line);border-left:3px solid transparent}.person.on{border-left-color:var(--act);background:var(--bg)}
+.chat,.line{display:flex;gap:10px;align-items:center;width:100%;border:0;border-radius:0;background:none;text-align:left}
+.line{min-height:34px;font-size:13px;padding-left:20px}.line i{width:6px;height:6px;flex:none;background:var(--c)}
+.chips{display:flex;gap:12px;padding:0 12px 6px;font-size:12px}
+.av{width:36px;height:36px;flex:none;border-radius:50%;border:0;padding:0;min-height:0;background:#cfe0f3 center/cover;color:#1d3a5c;display:flex;align-items:center;justify-content:center;font-size:12px}
+.badge{color:var(--late);font-weight:700}
+#feed{flex:1;overflow:auto;padding:12px}
+.msg{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:6px;padding:12px;margin-bottom:8px;max-width:640px}
+.who{display:flex;gap:8px;align-items:center;margin-top:6px}
+progress{width:100%;height:4px;accent-color:var(--act)}
+.send{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}.send a{color:var(--act);text-decoration:none;padding:6px 0;font-size:13px}
+.g{display:flex;align-items:center;margin-bottom:4px}.g>button{width:130px;flex:none;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.track{position:relative;height:18px;flex:none}.track div{position:absolute;top:0;height:18px;border:1px solid var(--c);overflow:hidden}.track i{display:block;height:100%;background:var(--c)}
+.track u{position:absolute;top:-4px;bottom:-4px;width:1px;background:var(--late)}
+.dot{width:32px;min-height:32px;border:6px solid var(--card);padding:0}.dot.on{border-color:var(--ink)}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;width:480px;max-width:94vw}
+dialog input:not([type=checkbox]){width:100%;margin-bottom:8px}
+.back{display:none}
+@media(max-width:650px){aside{width:100%}section{display:none}body.open aside{display:none}body.open section{display:flex}.back{display:block}}
+.msg{touch-action:pan-y;transition:transform .15s}
+:root{--zebra:rgba(40,70,120,.07)}@media(prefers-color-scheme:dark){:root{--zebra:rgba(160,190,230,.08)}}
+.msg:nth-of-type(even),.g:nth-of-type(even),.line:nth-of-type(odd),.sub:nth-of-type(even){background-image:linear-gradient(var(--zebra),var(--zebra))}
+.sub{display:flex;gap:8px;align-items:center;padding:6px 8px}.sub input[type=checkbox]{width:22px;min-height:22px;flex:none}
+.done{text-decoration:line-through;color:var(--mute)}
+#subs div{border-top:1px solid var(--line);padding-top:8px}#subs select{font-size:16px;min-height:40px;margin-bottom:8px;width:100%}
+</style></head><body>
+<aside id="side"></aside>
+<section>
+<div class="bar" id="head"></div>
+<div id="feed"></div>
+<div class="bar"><input id="quick" class="grow" placeholder="Новая задача: напишите или продиктуйте"><button class="main" id="send">Отправить</button></div>
+</section>
+<dialog id="dlg">
+<small>Что сделать</small><input id="t">
+<small>Исполнители, через запятую</small><input id="who">
+<small>Подзадачи</small><div id="subs"></div><button id="addsub">＋ Подзадача</button>
+<small>Начало и срок</small><input type="date" id="s"><input type="date" id="d">
+<small>Тег и цвет</small><input id="tag"><div id="colors"></div>
+<p><label><input type="checkbox" id="imp"> Важно</label> &nbsp; <label><input type="checkbox" id="urg"> Срочно</label></p>
+<button class="main" id="save">Сохранить</button> <button id="close">Отмена</button> <button id="del">Удалить</button>
+<p class="late" id="err"></p>
+</dialog>
+<dialog id="login"><b>Проекты: вход</b>
+<small>Адрес скрипта</small><input id="api"><small>Логин</small><input id="lg" autocapitalize="off"><small>Пароль</small><input id="pw" type="password">
+<button class="main" id="enter">Войти</button><button id="demo">Посмотреть пример</button><p class="late" id="lerr"></p></dialog>
+<dialog id="pass"></dialog>
+<input type="file" id="file" accept="image/*" hidden>
+<script>
+const C=['#3f5f85','#4a7563','#94783f','#8c4a4a','#66587d','#737b85'];
+const $=i=>document.getElementById(i),el=(n,p,t,c)=>{const e=document.createElement(n);if(t!=null)e.textContent=t;if(c)e.className=c;p.appendChild(e);return e};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const OLD=['#2f80c0','#2e9d6a','#e0a100','#d9534f','#8a63c9','#7d8894'],tone=t=>{const i=OLD.indexOf(t.color);if(i>=0)t.color=C[i];return t};
+let auth=load('auth',null),me={admin:false,name:'',names:[]},busy=0;
+let tasks=load('tasks',[]).map(tone),photos=load('photos',{}),sel='',view='chat',cur=null,color=C[0],warn='';
+function keep(k,v){if(!auth&&(k==='tasks'||k==='photos'))return;try{localStorage.setItem(k,JSON.stringify(v));warn=''}catch(e){warn='Внимание: изменения не сохраняются на этом устройстве.'}}
+const iso=x=>x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2);
+const today=()=>iso(new Date()),day=s=>Date.parse(s)/864e5;
+const ru=s=>s?s.split('-').reverse().join('.'):'без срока';
+const pct=t=>Math.round(t.who.reduce((a,w)=>a+w.p,0)/t.who.length);
+const state=t=>pct(t)===100?2:t.due&&t.due<today()?0:1;
+async function call(data){
+ const r=await fetch(auth.api,{method:'POST',body:JSON.stringify(Object.assign({login:auth.login,pass:auth.pass},data))});
+ const j=await r.json();if(j.error)throw new Error(j.error);
+ me=j;tasks=j.tasks.map(tone);keep('tasks',tasks);return j}
+async function sync(data){if(!auth)return;busy++;try{await call(data||{action:'list'});warn=''}catch(e){warn='Нет связи, изменение не отправлено.'}busy--;if(!busy&&!$('dlg').open)draw()}
+function avatar(p,name,tap){const a=el(tap?'button':'span',p,null,'av');if(photos[name])a.style.backgroundImage='url('+photos[name]+')';else a.textContent=name?name.slice(0,2):'Все';
+ if(tap){a.setAttribute('aria-label','Добавить фото: '+name);a.onclick=()=>{$('file').dataset.n=name;$('file').click()}}return a}
+function draw(){
+ const side=$('side');side.textContent='';
+ const top=el('div',side,null,'bar');el('b',top,'Проекты','grow');if(me.admin){el('button',top,'＋','main').onclick=()=>edit(null);
+  el('button',top,'Ссылка').onclick=()=>{const l=location.href.split('#')[0]+'#api='+encodeURIComponent(auth.api);if(navigator.share)navigator.share({text:l}).catch(()=>{});else prompt('Ссылка для сотрудников',l)}}
+ el('button',top,'Выйти').onclick=()=>{if(auth)try{localStorage.removeItem('auth');localStorage.removeItem('tasks')}catch(e){}location.reload()};
+ $('quick').parentNode.hidden=!me.admin;
+ const names=[...new Set(me.names.concat(...tasks.map(t=>t.who.map(w=>w.n))))].sort();
+ if(sel&&names.indexOf(sel)<0)sel='';
+ [''].concat(names).forEach(n=>{
+  const mine=tasks.filter(t=>!n||t.who.some(w=>w.n===n)).sort((x,y)=>state(x)-state(y)||(x.due||'9').localeCompare(y.due||'9'));
+  const box=el('div',side,null,'person'+(n===sel?' on':''));
+  const open=()=>{sel=n;view='chat';document.body.classList.add('open');draw()};
+  const h=el('button',box,null,'chat');avatar(h,n);h.onclick=open;
+  const m=el('span',h,null,'grow');el('b',m,n||'Все задачи');el('small',m,'всего задач: '+mine.length);
+  const ch=el('div',box,null,'chips');
+  [['просрочено','var(--late)'],['в работе','var(--act)'],['выполнено','var(--ok)']].forEach((c,i)=>el('span',ch,c[0]+' '+mine.filter(t=>state(t)===i).length).style.color=c[1]);
+  if(n)mine.forEach(t=>{const l=el('button',box,null,'line');l.style.setProperty('--c',t.color);el('i',l);el('span',l,t.title,'grow'+(state(t)===0?' late':''));el('span',l,(t.who.find(w=>w.n===n).p)+'%');l.onclick=open});
+ });
+ const h=$('head');h.textContent='';
+ el('button',h,'‹','back').onclick=()=>document.body.classList.remove('open');
+ if(sel)avatar(h,sel,true);
+ const title=el('span',h,null,'grow');el('b',title,sel||'Все задачи');el('small',title,warn||(sel?'Нажмите на фото, чтобы заменить':''),warn?'late':'');
+ [['chat','Задачи'],['gantt','Гант']].forEach(v=>el('button',h,v[1],view===v[0]?'main':'').onclick=()=>{view=v[0];draw()});
+ const f=$('feed');f.textContent='';
+ const list=tasks.filter(t=>!sel||t.who.some(w=>w.n===sel)).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
+ if(!list.length){el('p',f,'Задач пока нет. Напишите первую внизу.');return}
+ view==='gantt'?gantt(f,list):['Просрочены','В работе','Выполнены'].forEach((name,i)=>{
+  const set=list.filter(t=>state(t)===i);if(!set.length)return;
+  el('p',f,name+': '+set.length,i?'':'late');
+  set.forEach(t=>{
+   const m=el('div',f,null,'msg');m.style.setProperty('--c',t.color);el('b',m,t.title);
+   el('small',m,[t.tag,t.imp?'важно':'',t.urg?'срочно':'','срок: '+ru(t.due)].filter(Boolean).join(', '),i?'':'late');
+   swipe(m,t);
+   const pr=el('progress',m);pr.max=100;pr.value=pct(t);
+   if(t.sub&&t.sub.length){el('small',m,'Подзадачи: '+t.sub.filter(s=>s.d).length+' из '+t.sub.length);
+    const list=el('div',m);t.sub.forEach(s=>{const r=el('label',list,null,'sub'),c=el('input',r);c.type='checkbox';c.checked=s.d;c.disabled=!me.admin&&s.n!==me.name;
+     el('span',r,s.title,'grow'+(s.d?' done':''));el('small',r,s.n+(s.due?', '+ru(s.due):''),!s.d&&s.due&&s.due<today()?'late':'');
+     c.onchange=()=>{s.d=c.checked;calc(t);keep('tasks',tasks);draw();sync({action:'sub',id:t.id,sid:s.id,d:s.d})}})}
+   t.who.forEach(w=>{const r=el('div',m,null,'who');avatar(r,w.n,true);el('span',r,w.n,'grow');
+    const pb=el('button',r,w.p+'%');pb.disabled=(!me.admin&&w.n!==me.name)||(t.sub||[]).some(s=>s.n===w.n);pb.onclick=()=>{w.p=w.p>=100?0:w.p+25;draw();sync({action:'progress',id:t.id,name:w.n,p:w.p})}});
+   if(!me.admin)return;
+   const x=el('div',m,null,'send'),text='Задача: '+t.title+'\nСрок: '+ru(t.due)+'\nИсполнители: '+t.who.map(w=>w.n).join(', ')+(t.imp?'\nВажно':'')+(t.urg?'\nСрочно':'')+'\nОтветьте, пожалуйста, процентом выполнения.',q=encodeURIComponent(text);
+   el('a',x,'В Telegram').href='tg://msg?text='+q;
+   el('a',x,'В Сообщения').href=(/Android/.test(navigator.userAgent)?'sms:?body=':'sms:&body=')+q;
+   if(navigator.share){const o=el('a',x,'Другое');o.href='#';o.onclick=e=>{e.preventDefault();navigator.share({text}).catch(()=>{})}}
+   el('a',x,'Изменить').href='#';x.lastChild.onclick=e=>{e.preventDefault();edit(t)};
+  });
+ });
+}
+const prev={};
+function calc(t){t.who.forEach(w=>{const m=(t.sub||[]).filter(s=>s.n===w.n);if(m.length)w.p=Math.round(100*m.filter(s=>s.d).length/m.length)})}
+const names=()=>$('who').value.split(',').map(s=>s.trim()).filter(Boolean);
+function fill(sl,v){sl.textContent='';const list=names();if(v&&list.indexOf(v)<0)list.push(v);list.forEach(n=>el('option',sl,n).value=n);if(v)sl.value=v}
+function row(s){const r=el('div',$('subs'));r.sid=s.id;const a=el('input',r);a.value=s.title;a.placeholder='Что сделать';
+ fill(el('select',r),s.n);const d=el('input',r);d.type='date';d.value=s.due||'';el('button',r,'Убрать подзадачу').onclick=()=>r.remove()}
+async function move(t,done){
+ const who=t.who.filter(w=>me.admin?(!sel||w.n===sel):w.n===me.name),changed=[];
+ const subs=(t.sub||[]).filter(s=>!s.d&&who.some(w=>w.n===s.n));subs.forEach(s=>s.d=true);calc(t);
+ who.forEach(w=>{const k=t.id+'|'+w.n;let p;
+  if(done){if(w.p===100)return;prev[k]=w.p;p=100}else{if(w.p===0)return;p=k in prev?prev[k]:0}
+  w.p=p;changed.push({n:w.n,p})});
+ keep('tasks',tasks);draw();
+ for(const s of subs)await sync({action:'sub',id:t.id,sid:s.id,d:true});
+ for(const c of changed)await sync({action:'progress',id:t.id,name:c.n,p:c.p});
+}
+function swipe(m,t){let x=0,y=0,dx=0,on=false;
+ const reset=()=>{on=false;m.style.transform='';m.style.background=''};
+ m.addEventListener('touchstart',e=>{on=!e.target.closest('button,a');x=e.touches[0].clientX;y=e.touches[0].clientY;dx=0},{passive:true});
+ m.addEventListener('touchmove',e=>{if(!on)return;const a=e.touches[0].clientX-x;if(Math.abs(e.touches[0].clientY-y)>Math.abs(a))return;
+  dx=a;m.style.transform='translateX('+Math.max(-120,Math.min(120,dx))+'px)';m.style.background=Math.abs(dx)>90?'rgba(120,160,210,.25)':''},{passive:true});
+ m.addEventListener('touchend',()=>{const d=on?dx:0;reset();if(Math.abs(d)>90)d>0?move(t,true):pass(t,sel)});
+ m.addEventListener('touchcancel',reset);
+}
+function pass(t,from,copy){
+ if(!me.admin)return;
+ if(!from&&t.who.length===1)from=t.who[0].n;
+ const d=$('pass');d.textContent='';
+ el('small',d,t.title);
+ const mode=el('div',d,null,'send');
+ [['Передать полностью',false],['Добавить второго',true]].forEach(v=>el('button',mode,v[0],!!copy===v[1]?'main':'').onclick=()=>pass(t,from,v[1]));
+ const choose=!copy&&!from;
+ el('p',d,copy?'Кого добавить? Прежние исполнители останутся.':choose?'У кого забрать задачу?':'От: '+from+'. Кому передать?');
+ const to=choose?t.who.map(w=>w.n):me.names.filter(n=>copy?!t.who.some(w=>w.n===n):n!==from);
+ if(!to.length)el('p',d,'Других сотрудников в списке нет.');
+ const box=el('div',d,null,'send');
+ to.forEach(n=>el('button',box,n).onclick=()=>{
+  if(choose){pass(t,n,false);return}
+  const who=copy?t.who.slice():t.who.filter(w=>w.n!==from);if(!who.some(w=>w.n===n))who.push({n,p:0});
+  if(!copy)(t.sub||[]).forEach(s=>{if(s.n===from){s.n=n;s.d=false}});
+  t.who=who;calc(t);d.close();keep('tasks',tasks);draw();sync({action:'save',task:t})});
+ el('button',box,'Отмена').onclick=()=>d.close();
+ if(!d.open)d.showModal();
+}
+function gantt(f,list){
+ const from=t=>day(t.start||t.due||today()),to=t=>day(t.due||t.start||today())+1;
+ const a=Math.min(day(today()),...list.map(from)),b=Math.max(day(today())+1,...list.map(to)),W=Math.max(420,(b-a)*24),k=W/(b-a);
+ el('small',f,ru(iso(new Date(a*864e5)))+' — '+ru(iso(new Date((b-1)*864e5)))+'. Красная черта — сегодня.');
+ list.forEach(t=>{const r=el('div',f,null,'g');el('button',r,t.title).onclick=()=>{if(me.admin)edit(t)};
+  const tr=el('div',r,null,'track');tr.style.width=W+'px';const x=el('div',tr);x.style.setProperty('--c',t.color);
+  x.style.left=(from(t)-a)*k+'px';x.style.width=Math.max(1,to(t)-from(t))*k+'px';el('i',x).style.width=pct(t)+'%';
+  el('u',tr).style.left=(day(today())-a)*k+'px'});
+}
+function paint(){const c=$('colors');c.textContent='';C.forEach((v,i)=>{const b=el('button',c,'','dot'+(v===color?' on':''));b.style.background=v;b.setAttribute('aria-label','Цвет '+(i+1));b.onclick=()=>{color=v;paint()}})}
+function edit(t,text){
+ cur=t;color=t?t.color:C[0];
+ $('t').value=t?t.title:text||'';$('who').value=t?t.who.map(w=>w.n).join(', '):sel;
+ $('s').value=t?t.start:today();$('d').value=t?t.due:'';$('tag').value=t?t.tag:'';
+ $('imp').checked=!!(t&&t.imp);$('urg').checked=!!(t&&t.urg);
+ $('subs').textContent='';((t&&t.sub)||[]).forEach(row);
+ $('del').hidden=!t;$('del').textContent='Удалить';$('err').textContent='';paint();$('dlg').showModal();
+}
+$('addsub').onclick=()=>{if(!names().length){$('err').textContent='Сначала укажите исполнителя.';return}row({id:Date.now().toString(36),title:'',n:names()[0]})};
+$('who').onchange=()=>[].forEach.call($('subs').children,r=>{const sl=r.querySelector('select');fill(sl,sl.value)});
+$('send').onclick=()=>{edit(null,$('quick').value.trim());$('quick').value=''};
+$('close').onclick=()=>$('dlg').close();
+$('save').onclick=()=>{
+ const title=$('t').value.trim(),names=$('who').value.split(',').map(s=>s.trim()).filter(Boolean),s=$('s').value,d=$('d').value;
+ if(!title||!names.length){$('err').textContent='Укажите задачу и исполнителя.';return}
+ if(s&&d&&d<s){$('err').textContent='Срок не может быть раньше начала.';return}
+ const bad=names.filter(n=>me.names.indexOf(n)<0);if(auth&&bad.length){$('err').textContent='Нет в списке сотрудников: '+bad.join(', ');return}
+ const sub=[].map.call($('subs').children,r=>{const i=r.querySelectorAll('input'),n=r.querySelector('select').value,o=((cur&&cur.sub)||[]).find(x=>x.id===r.sid);
+  return{id:r.sid,title:i[0].value.trim(),n,due:i[1].value,d:!!(o&&o.n===n&&o.d)}}).filter(x=>x.title);
+ if(sub.some(x=>names.indexOf(x.n)<0)){$('err').textContent='Исполнитель подзадачи должен быть среди исполнителей задачи.';return}
+ if(d&&sub.some(x=>x.due>d)){$('err').textContent='Срок подзадачи позже срока задачи.';return}
+ const t={id:cur?cur.id:Date.now().toString(36),title,start:s,due:d,tag:$('tag').value.trim(),color,imp:$('imp').checked,urg:$('urg').checked,
+  who:names.map(n=>({n,p:((cur&&cur.who.find(w=>w.n===n))||{p:0}).p})),sub};
+ calc(t);
+ tasks=tasks.filter(x=>x.id!==t.id).concat(t);$('dlg').close();draw();sync({action:'save',task:t});
+};
+$('del').onclick=()=>{if($('del').textContent==='Удалить'){$('del').textContent='Точно удалить?';return}tasks=tasks.filter(x=>x.id!==cur.id);$('dlg').close();draw();sync({action:'delete',id:cur.id})};
+$('file').onchange=()=>{const file=$('file').files[0],n=$('file').dataset.n;if(!file)return;
+ const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),m=Math.min(img.width,img.height);c.width=c.height=128;
+  c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,128,128);photos[n]=c.toDataURL('image/jpeg',.8);keep('photos',photos);URL.revokeObjectURL(img.src);draw()};
+ img.src=URL.createObjectURL(file);$('file').value=''};
+const hash=location.hash.indexOf('#api=')===0?decodeURIComponent(location.hash.slice(5)):'';
+if(auth&&hash&&hash!==auth.api)auth=null;
+async function enter(){
+ const local=load('backup',null)||load('tasks',[]);if(local.length&&!load('backup',null))keep('backup',local);
+ try{await call({action:'list'});keep('auth',auth);$('login').close();
+  if(me.admin&&!tasks.length&&local.length&&confirm('Перенести задачи с этого устройства в таблицу?'))for(const t of local)await call({action:'save',task:t});
+  draw()}
+ catch(e){if(!$('login').open)$('login').showModal();$('lerr').textContent=e.message.indexOf('fetch')>=0||e.name!=='Error'?'Нет связи. Проверьте адрес скрипта.':e.message}}
+$('login').addEventListener('cancel',e=>e.preventDefault());
+$('enter').onclick=()=>{auth={api:$('api').value.trim(),login:$('lg').value.trim(),pass:$('pw').value};
+ if(auth.api.indexOf('https://script.google.com/')!==0){$('lerr').textContent='Адрес должен начинаться с https://script.google.com/';return}enter()};
+$('demo').onclick=()=>{auth=null;me={admin:true,name:'',names:['Иванов','Петрова','Сидоров']};
+ const at=n=>iso(new Date(Date.now()+n*864e5)),mk=(id,title,a,b,color,who)=>({id,title,start:at(a),due:at(b),tag:'Пример',color,imp:true,urg:b<3,who});
+ tasks=[mk('1','Подготовить смету',-7,-1,C[3],[{n:'Иванов',p:50}]),mk('2','Согласовать график монтажа',-2,5,C[0],[{n:'Петрова',p:25},{n:'Иванов',p:0}]),mk('3','Отправить отчёт',-5,1,C[1],[{n:'Петрова',p:100}])];
+ $('login').close();draw()};
+if(auth)enter();else{$('api').value=hash;$('login').showModal()}
+setInterval(()=>{if(auth&&!busy&&!document.hidden&&!$('login').open&&!$('dlg').open&&!$('pass').open)sync()},60000);
+</script></body></html>
