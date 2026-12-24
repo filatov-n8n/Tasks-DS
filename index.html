@@ -1,8 +1,11 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#23354d">
 <title>Проекты</title>
-<script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=ng0ZzPLHHKPwEL1JGZiLFnRspTHFTvLEPpkPBg00yVmZwWZzpJ7yaVeZM1RAWy7KFarTf8sns-kzTZo3AKINlKTrQpiIfgQU6r5YIIzIlsyWA6SBS6xMuErMoyPtdyKzJceXzOqZr0PJ7VJtkIxwf5pKsE3ChG0pLH6pGF9Xpr8dVucOr35Ws-13q-wwersCkXK09KQndDr9K_ryxJIlyWcF8MfuVqfRjVJcXDkrbB8" charset="UTF-8"></script><style>
+<script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=a_K1aKIVmhdo6pjXK6gM4zo28W_UKo7p1r7f8ke8zJPtMkBn4EtCqAD2EN6Y1b4a_VizjMRrZhFUr3PgP99rU9TUmTM4me-EF9-BgqdGphamjax7wtNNQyv2SmV5f6kIPwpfSiIZTqc5OrlfugTXMyNhYM8VUj5mxgSrNpi1X_2Mqu4STu9iOQhmxdEeif0XlXGCEgVut52CgxURJ0QSzA" charset="UTF-8"></script><style>
 :root{--bg:#f3f4f6;--card:#fff;--ink:#1b222c;--mute:#646d79;--line:#dde0e5;--act:#23354d;--on:#fff;--late:#9b2c2c;--ok:#3d6b52}
 @media(prefers-color-scheme:dark){:root{--bg:#101318;--card:#191d24;--ink:#e3e6ea;--mute:#939ba6;--line:#2c323b;--act:#9db1cc;--on:#101318;--late:#e08585;--ok:#8fbfa3;color-scheme:dark}}
 *{box-sizing:border-box}html,body{height:100%;margin:0}
@@ -38,6 +41,11 @@ dialog input:not([type=checkbox]){width:100%;margin-bottom:8px}
 .sub{display:flex;gap:8px;align-items:center;padding:6px 8px}.sub input[type=checkbox]{width:22px;min-height:22px;flex:none}
 .done{text-decoration:line-through;color:var(--mute)}
 #subs div{border-top:1px solid var(--line);padding-top:8px}#subs select{font-size:16px;min-height:40px;margin-bottom:8px;width:100%}
+.brand{display:flex;gap:8px;align-items:center;justify-content:center;padding:14px}
+.flt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.flt button{min-height:34px;font-size:13px}
+.ic{display:inline-block;font-size:12px;border:1px solid currentColor;border-radius:4px;padding:1px 6px;margin:4px 6px 0 0}
+.ic.imp{color:#8a6a1f}.ic.urg,.ic.over{color:var(--late)}.ic.over{background:var(--late);border-color:var(--late);color:var(--card)}
+#head .av{width:52px;height:52px;font-size:16px}
 </style></head><body>
 <aside id="side"></aside>
 <section>
@@ -57,7 +65,7 @@ dialog input:not([type=checkbox]){width:100%;margin-bottom:8px}
 </dialog>
 <dialog id="login"><b>Проекты: вход</b>
 <small>Адрес скрипта</small><input id="api"><small>Логин</small><input id="lg" autocapitalize="off"><small>Пароль</small><input id="pw" type="password">
-<button class="main" id="enter">Войти</button><button id="demo">Посмотреть пример</button><p class="late" id="lerr"></p></dialog>
+<button class="main" id="enter">Войти</button><button id="demo">Посмотреть пример</button><p class="late" id="lerr"></p><div class="brand"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#23354d"/><text x="16" y="21" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#fff">DS</text><path d="M8 25h16" stroke="#cfe0f3" stroke-width="2"/></svg><small>Projects and tasks of the service department<br>© 2026 Филатов А. А. Все права защищены.</small></div></dialog>
 <dialog id="pass"></dialog>
 <input type="file" id="file" accept="image/*" hidden>
 <script>
@@ -82,10 +90,10 @@ function avatar(p,name,tap){const a=el(tap?'button':'span',p,null,'av');if(photo
  if(tap){a.setAttribute('aria-label','Добавить фото: '+name);a.onclick=()=>{$('file').dataset.n=name;$('file').click()}}return a}
 function draw(){
  const side=$('side');side.textContent='';
- const top=el('div',side,null,'bar');el('b',top,'Проекты','grow');if(me.admin){el('button',top,'＋','main').onclick=()=>edit(null);
-  el('button',top,'Ссылка').onclick=()=>{const l=location.href.split('#')[0]+'#api='+encodeURIComponent(auth.api);if(navigator.share)navigator.share({text:l}).catch(()=>{});else prompt('Ссылка для сотрудников',l)}}
+ const top=el('div',side,null,'bar');el('b',top,'Проекты','grow');el('button',top,'＋','main').onclick=()=>edit(null);
+ if(me.admin){el('button',top,'Ссылка').onclick=()=>{const l=location.href.split('#')[0]+'#api='+encodeURIComponent(auth.api);if(navigator.share)navigator.share({text:l}).catch(()=>{});else prompt('Ссылка для сотрудников',l)}}
  el('button',top,'Выйти').onclick=()=>{if(auth)try{localStorage.removeItem('auth');localStorage.removeItem('tasks')}catch(e){}location.reload()};
- $('quick').parentNode.hidden=!me.admin;
+
  const names=[...new Set(me.names.concat(...tasks.map(t=>t.who.map(w=>w.n))))].sort();
  if(sel&&names.indexOf(sel)<0)sel='';
  [''].concat(names).forEach(n=>{
@@ -96,8 +104,9 @@ function draw(){
   const m=el('span',h,null,'grow');el('b',m,n||'Все задачи');el('small',m,'всего задач: '+mine.length);
   const ch=el('div',box,null,'chips');
   [['просрочено','var(--late)'],['в работе','var(--act)'],['выполнено','var(--ok)']].forEach((c,i)=>el('span',ch,c[0]+' '+mine.filter(t=>state(t)===i).length).style.color=c[1]);
-  if(n)mine.forEach(t=>{const l=el('button',box,null,'line');l.style.setProperty('--c',t.color);el('i',l);el('span',l,t.title,'grow'+(state(t)===0?' late':''));el('span',l,(t.who.find(w=>w.n===n).p)+'%');l.onclick=open});
+  if(n)mine.filter(t=>state(t)!==2).forEach(t=>{const l=el('button',box,null,'line');l.style.setProperty('--c',t.color);el('i',l);el('span',l,(state(t)===0?'⚠︎ ':'')+t.title,'grow'+(state(t)===0?' late':''));el('span',l,(t.who.find(w=>w.n===n).p)+'%');l.onclick=open});
  });
+ side.insertAdjacentHTML('beforeend','<div class="brand"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#23354d"/><text x="16" y="21" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#fff">DS</text><path d="M8 25h16" stroke="#cfe0f3" stroke-width="2"/></svg><small>Projects and tasks of the service department<br>© 2026 Филатов А. А. Все права защищены.</small></div>');
  const h=$('head');h.textContent='';
  el('button',h,'‹','back').onclick=()=>document.body.classList.remove('open');
  if(sel)avatar(h,sel,true);
@@ -105,22 +114,31 @@ function draw(){
  [['chat','Задачи'],['gantt','Гант']].forEach(v=>el('button',h,v[1],view===v[0]?'main':'').onclick=()=>{view=v[0];draw()});
  const f=$('feed');f.textContent='';
  const list=tasks.filter(t=>!sel||t.who.some(w=>w.n===sel)).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
- if(!list.length){el('p',f,'Задач пока нет. Напишите первую внизу.');return}
- view==='gantt'?gantt(f,list):['Просрочены','В работе','Выполнены'].forEach((name,i)=>{
-  const set=list.filter(t=>state(t)===i);if(!set.length)return;
+ const fb=el('div',f,null,'flt');
+ [['active','Активные',x=>state(x)!==2],['0','⚠︎ Просрочены',x=>state(x)===0],['1','В работе',x=>state(x)===1],['2','✓ Выполнены',x=>state(x)===2]].forEach(v=>el('button',fb,v[1]+' '+list.filter(v[2]).length,stf===v[0]?'main':'').onclick=()=>{stf=v[0];draw()});
+ const total=list.length,shown=list.filter(t=>stf==='active'?state(t)!==2:state(t)===+stf);
+ if(total&&!shown.length){el('p',f,'Здесь задач нет.');return}
+ if(!total){el('p',f,'Задач пока нет. Напишите первую внизу.');return}
+ view==='gantt'?gantt(f,shown):['Просрочены','В работе','Выполнены'].forEach((name,i)=>{
+  const set=shown.filter(t=>state(t)===i);if(!set.length)return;
   el('p',f,name+': '+set.length,i?'':'late');
   set.forEach(t=>{
-   const m=el('div',f,null,'msg');m.style.setProperty('--c',t.color);el('b',m,t.title);
-   el('small',m,[t.tag,t.imp?'важно':'',t.urg?'срочно':'','срок: '+ru(t.due)].filter(Boolean).join(', '),i?'':'late');
+   const m=el('div',f,null,'msg');m.style.setProperty('--c',t.color);el('b',m,t.title);const ic=el('div',m);
+   if(state(t)===0)el('span',ic,'⚠︎ Просрочено','ic over');if(t.imp)el('span',ic,'★ Важно','ic imp');if(t.urg)el('span',ic,'⚡︎ Срочно','ic urg');
+   el('small',m,[t.tag,'срок: '+ru(t.due)].filter(Boolean).join(', '),i?'':'late');
    swipe(m,t);
    const pr=el('progress',m);pr.max=100;pr.value=pct(t);
    if(t.sub&&t.sub.length){el('small',m,'Подзадачи: '+t.sub.filter(s=>s.d).length+' из '+t.sub.length);
     const list=el('div',m);t.sub.forEach(s=>{const r=el('label',list,null,'sub'),c=el('input',r);c.type='checkbox';c.checked=s.d;c.disabled=!me.admin&&s.n!==me.name;
      el('span',r,s.title,'grow'+(s.d?' done':''));el('small',r,s.n+(s.due?', '+ru(s.due):''),!s.d&&s.due&&s.due<today()?'late':'');
      c.onchange=()=>{s.d=c.checked;calc(t);keep('tasks',tasks);draw();sync({action:'sub',id:t.id,sid:s.id,d:s.d})}})}
-   t.who.forEach(w=>{const r=el('div',m,null,'who');avatar(r,w.n,true);el('span',r,w.n,'grow');
+   t.who.forEach(w=>{const r=el('div',m,null,'who');if(w.n!==sel)avatar(r,w.n,true);el('span',r,w.n,'grow');
     const pb=el('button',r,w.p+'%');pb.disabled=(!me.admin&&w.n!==me.name)||(t.sub||[]).some(s=>s.n===w.n);pb.onclick=()=>{w.p=w.p>=100?0:w.p+25;draw();sync({action:'progress',id:t.id,name:w.n,p:w.p})}});
-   if(!me.admin)return;
+   (t.com||[]).forEach(c=>el('small',m,c.n+(c.at?', '+c.at:'')+': '+c.text));
+   const cr=el('div',m,null,'who'),ci=el('input',cr,null,'grow');ci.placeholder='Комментарий';ci.maxLength=500;
+   el('button',cr,'➤').onclick=()=>{const text=ci.value.trim();if(!text)return;t.com=(t.com||[]).concat({n:me.name||'Руководитель',text});keep('tasks',tasks);draw();sync({action:'comment',id:t.id,text})};
+   if(t.by)el('small',m,'Поставил: '+t.by);
+   if(!can(t))return;
    const x=el('div',m,null,'send'),text='Задача: '+t.title+'\nСрок: '+ru(t.due)+'\nИсполнители: '+t.who.map(w=>w.n).join(', ')+(t.imp?'\nВажно':'')+(t.urg?'\nСрочно':'')+'\nОтветьте, пожалуйста, процентом выполнения.',q=encodeURIComponent(text);
    el('a',x,'В Telegram').href='tg://msg?text='+q;
    el('a',x,'В Сообщения').href=(/Android/.test(navigator.userAgent)?'sms:?body=':'sms:&body=')+q;
@@ -130,6 +148,8 @@ function draw(){
  });
 }
 const prev={};
+let stf='active';
+const can=t=>me.admin||(!!me.name&&t.by===me.name);
 function calc(t){t.who.forEach(w=>{const m=(t.sub||[]).filter(s=>s.n===w.n);if(m.length)w.p=Math.round(100*m.filter(s=>s.d).length/m.length)})}
 const names=()=>$('who').value.split(',').map(s=>s.trim()).filter(Boolean);
 function fill(sl,v){sl.textContent='';const list=names();if(v&&list.indexOf(v)<0)list.push(v);list.forEach(n=>el('option',sl,n).value=n);if(v)sl.value=v}
@@ -154,7 +174,7 @@ function swipe(m,t){let x=0,y=0,dx=0,on=false;
  m.addEventListener('touchcancel',reset);
 }
 function pass(t,from,copy){
- if(!me.admin)return;
+ if(!can(t))return;
  if(!from&&t.who.length===1)from=t.who[0].n;
  const d=$('pass');d.textContent='';
  el('small',d,t.title);
@@ -177,7 +197,7 @@ function gantt(f,list){
  const from=t=>day(t.start||t.due||today()),to=t=>day(t.due||t.start||today())+1;
  const a=Math.min(day(today()),...list.map(from)),b=Math.max(day(today())+1,...list.map(to)),W=Math.max(420,(b-a)*24),k=W/(b-a);
  el('small',f,ru(iso(new Date(a*864e5)))+' — '+ru(iso(new Date((b-1)*864e5)))+'. Красная черта — сегодня.');
- list.forEach(t=>{const r=el('div',f,null,'g');el('button',r,t.title).onclick=()=>{if(me.admin)edit(t)};
+ list.forEach(t=>{const r=el('div',f,null,'g');el('button',r,t.title).onclick=()=>{if(can(t))edit(t)};
   const tr=el('div',r,null,'track');tr.style.width=W+'px';const x=el('div',tr);x.style.setProperty('--c',t.color);
   x.style.left=(from(t)-a)*k+'px';x.style.width=Math.max(1,to(t)-from(t))*k+'px';el('i',x).style.width=pct(t)+'%';
   el('u',tr).style.left=(day(today())-a)*k+'px'});
@@ -205,7 +225,7 @@ $('save').onclick=()=>{
  if(sub.some(x=>names.indexOf(x.n)<0)){$('err').textContent='Исполнитель подзадачи должен быть среди исполнителей задачи.';return}
  if(d&&sub.some(x=>x.due>d)){$('err').textContent='Срок подзадачи позже срока задачи.';return}
  const t={id:cur?cur.id:Date.now().toString(36),title,start:s,due:d,tag:$('tag').value.trim(),color,imp:$('imp').checked,urg:$('urg').checked,
-  who:names.map(n=>({n,p:((cur&&cur.who.find(w=>w.n===n))||{p:0}).p})),sub};
+  who:names.map(n=>({n,p:((cur&&cur.who.find(w=>w.n===n))||{p:0}).p})),sub,by:cur?cur.by:me.name,com:cur?cur.com:[]};
  calc(t);
  tasks=tasks.filter(x=>x.id!==t.id).concat(t);$('dlg').close();draw();sync({action:'save',task:t});
 };
@@ -230,5 +250,5 @@ $('demo').onclick=()=>{auth=null;me={admin:true,name:'',names:['Иванов','�
  tasks=[mk('1','Подготовить смету',-7,-1,C[3],[{n:'Иванов',p:50}]),mk('2','Согласовать график монтажа',-2,5,C[0],[{n:'Петрова',p:25},{n:'Иванов',p:0}]),mk('3','Отправить отчёт',-5,1,C[1],[{n:'Петрова',p:100}])];
  $('login').close();draw()};
 if(auth)enter();else{$('api').value=hash;$('login').showModal()}
-setInterval(()=>{if(auth&&!busy&&!document.hidden&&!$('login').open&&!$('dlg').open&&!$('pass').open)sync()},60000);
+setInterval(()=>{if(auth&&!busy&&!document.hidden&&!$('login').open&&!$('dlg').open&&!$('pass').open&&document.activeElement.tagName!=='INPUT')sync()},60000);
 </script></body></html>
